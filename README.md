@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+🚀 Help Study Abroad – Admin Dashboard
 
-## Getting Started
+A minimal and clean Admin Dashboard built using Next.js, Material UI (MUI), Zustand, and DummyJSON public APIs.
+Perfect for learning admin layouts, authentication, state management, and API fetching.
 
-First, run the development server:
+🛠️ Tech Stack
 
-```bash
+Next.js 14 (App Router)
+
+MUI (Material UI)
+Zustand (State Management)
+DummyJSON API
+NextAuth.js (Auth Handling)
+
+📦 Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/your-username/help-study-abroad-dashboard.git
+cd help-study-abroad-dashboard
+
+2️⃣ Install Dependencies
+npm install
+
+3️⃣ Create Environment File
+
+Create a new file .env.local in the project root and add:
+
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-strong-random-secret-string
+
+4️⃣ Run Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Now open 👉 http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+🔐 Login Credentials
 
-## Learn More
+This project uses DummyJSON Auth
+(POST https://dummyjson.com/auth/login)
 
-To learn more about Next.js, take a look at the following resources:
+Use the test credentials:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+username: emilys  
+password: emilyspass
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+📁 Folder Structure
+/app
+  /dashboard
+  /auth
+/components
+/store (Zustand)
+/lib
 
-## Deploy on Vercel
+🧩 Features
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+✔️ Login Authentication
+✔️ Dashboard Layout (Sidebar + AppBar)
+✔️ API Fetching from DummyJSON
+✔️ Global State using Zustand
+✔️ MUI Components + Theming
