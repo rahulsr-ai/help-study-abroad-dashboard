@@ -1,60 +1,78 @@
 🚀 Help Study Abroad – Admin Dashboard
 
-A minimal and clean Admin Dashboard built using Next.js, Material UI (MUI), Zustand, and DummyJSON public APIs.
-Perfect for learning admin layouts, authentication, state management, and API fetching.
+A minimal and clean admin dashboard built with Next.js, Material UI (MUI), Zustand, NextAuth.js, and DummyJSON public APIs. Perfect for practicing admin layouts, authentication, state management, and API integration.
 
 🛠️ Tech Stack
 
-Next.js 14 (App Router)
+Next.js (App Router)
+Material UI (MUI)
+Zustand (state management)
+NextAuth.js (credentials auth)
+DummyJSON REST API
 
-MUI (Material UI)
-Zustand (State Management)
-DummyJSON API
-NextAuth.js (Auth Handling)
 
 📦 Installation & Setup
-1️⃣ Clone the Repository
+
+1️⃣ Clone the repository
+
 git clone https://github.com/your-username/help-study-abroad-dashboard.git
 cd help-study-abroad-dashboard
 
-2️⃣ Install Dependencies
+
+2️⃣ Install dependencies
+
 npm install
 
-3️⃣ Create Environment File
+3️⃣ Environment variables
 
-Create a new file .env.local in the project root and add:
+In Project root create .env.local file
 
 NEXTAUTH_URL=http://localhost:3000
+
 NEXTAUTH_SECRET=your-strong-random-secret-string
 
-4️⃣ Run Development Server
+4️⃣ Run development server
+
 npm run dev
 
+Open http://localhost:3000
 
-Now open 👉 http://localhost:3000
+🔐 Login credentials
 
-🔐 Login Credentials
+Project Use DummyJSON auth (POST https://dummyjson.com/auth/login) .
 
-This project uses DummyJSON Auth
-(POST https://dummyjson.com/auth/login)
+Test user:
 
-Use the test credentials:
+username: emilys
 
-username: emilys  
 password: emilyspass
 
-📁 Folder Structure
+📁 Folder structure (high-level)
+
 /app
-  /dashboard
-  /auth
-/components
-/store (Zustand)
-/lib
 
-🧩 Features
+/login
 
-✔️ Login Authentication
-✔️ Dashboard Layout (Sidebar + AppBar)
-✔️ API Fetching from DummyJSON
-✔️ Global State using Zustand
-✔️ MUI Components + Theming
+/dashboard
+
+/users
+
+/products
+
+/components (UI + Protected wrapper)
+
+/store (Zustand stores)
+
+/lib (auth config, helpers)
+
+🧩 Key features
+
+MUI-based admin login with DummyJSON auth
+
+Protected dashboard routes with NextAuth + Zustand token state
+
+Users list with pagination, filter, and detail page
+
+Products grid with search, category filter, pagination, and detail view
+
+Simple client-side caching for product list results

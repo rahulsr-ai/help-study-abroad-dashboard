@@ -3,6 +3,11 @@
 import { create } from "zustand";
 import axios from "axios";
 
+// ✅ Products store with simple in‑memory caching using Zustand.
+//    Idea: same (limit, skip, searchQuery, category) wali request ko
+//    dubara API se fetch nahi karte, cache se return kar dete.
+//    Isse unnecessary network calls kam hote hain aur UI faster feel hota hai.
+
 export const useProductsStore = create((set, get) => ({
   products: [],
   total: 0,
@@ -12,6 +17,9 @@ export const useProductsStore = create((set, get) => ({
   error: null,
   searchQuery: "",
   category: "all",
+
+  // cache: key -> { products, total, limit, skip, searchQuery, category }
+  // Yeh per-session in‑memory cache hai (per browser tab, page reload pe reset).
   cache: {},
 
   async fetchProducts(params = {}) {
@@ -21,10 +29,18 @@ export const useProductsStore = create((set, get) => ({
     const q = params.q ?? current.searchQuery;
     const category = params.category ?? current.category;
 
+    // 🔹 Caching strategy:
+    // Har unique combination (limit, skip, q, category) ko JSON.stringify karke
+    // ek cacheKey banaya gaya hai. Agar same query repeat hoti hai to
+    // direct cache se state set karte hain, API call skip kar dete hain.
     const cacheKey = JSON.stringify({ limit, skip, q, category });
 
     const cached = current.cache[cacheKey];
     if (cached) {
+      // 🔹 Why caching is useful:
+      // - Same filters / page par wapas aane par data instantly mil jata hai
+      // - API hit kam hote hain → bandwidth bachta hai
+      // - Pagination + filters use karte time UI snappier lagta hai
       set({
         ...cached,
         loading: false,
@@ -67,6 +83,7 @@ export const useProductsStore = create((set, get) => ({
         ...stateUpdate,
         loading: false,
         error: null,
+        // 🔹 Naya result cache me bhi save karte hain, taaki future me reuse ho sake.
         cache: {
           ...prev.cache,
           [cacheKey]: stateUpdate,
